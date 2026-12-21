@@ -1,0 +1,42 @@
+order_id,order_date,customer_id,customer_name,product_id,product_name,category,quantity,unit_price_inr,discount_pct,city,payment_method,order_status
+ORD-0001,2026-01-03,C004,Ananya Iyer,P108,Desk Lamp,Home Office,2,1499,5,Chennai,Credit Card,Delivered
+ORD-0002,2026-01-05,C007,Arjun Reddy,P105,27-inch Monitor,Electronics,3,15999,10,Bengaluru,Debit Card,Delivered
+ORD-0003,2026-01-07,C010,Aditi Shah,P103,Laptop Stand,Accessories,4,1299,15,Ahmedabad,Net Banking,Shipped
+ORD-0004,2026-01-09,C004,Ananya Iyer,P110,Water Bottle,Lifestyle,1,599,0,Chennai,Cash on Delivery,Processing
+ORD-0005,2026-01-12,C007,Arjun Reddy,P107,Notebook Set,Stationery,2,299,5,Bengaluru,UPI,Cancelled
+ORD-0006,2026-01-14,C010,Aditi Shah,P105,27-inch Monitor,Electronics,3,15999,10,Ahmedabad,Credit Card,Delivered
+ORD-0007,2026-01-16,C003,Kabir Singh,P102,Mechanical Keyboard,Accessories,4,2499,15,Delhi,Debit Card,Delivered
+ORD-0008,2026-01-18,C007,,P109,Office Chair,Furniture,1,8999,0,Bengaluru,Net Banking,Delivered
+ORD-0009,2026-01-20,C010,Aditi Shah,P107,Notebook Set,Stationery,2,299,5,Ahmedabad,Cash on Delivery,Shipped
+ORD-0010,2026-01-23,C003,Kabir Singh,P104,USB-C Hub,Electronics,3,1899,10,Delhi,UPI,Processing
+ORD-0011,2026-01-25,C006,Meera Nair,P101,Wireless Mouse,Accessories,4,799,15,Pune,Credit Card,Cancelled
+ORD-0012,2026-01-27,C010,Aditi Shah,P109,Office Chair,Furniture,1,8999,0,Ahmedabad,Debit Card,Delivered
+ORD-0013,2026-01-29,C003,Kabir Singh,P106,Webcam,Electronics,2,3299,5,Delhi,Net Banking,Delivered
+ORD-0014,2026-01-31,C006,Meera Nair,P103,Laptop Stand,Accessories,3,1299,10,Pune,Cash on Delivery,Delivered
+ORD-0015,2026-02-03,C009,Ishaan Verma,P101,Wireless Mouse, electronics ,4,799,15,Jaipur,UPI,Shipped
+ORD-0016,2026-02-05,C003,Kabir Singh,P108,Desk Lamp,Home Office,1,1499,0,Delhi,Credit Card,Processing
+ORD-0017,2026-02-07,C006,Meera Nair,P105,27-inch Monitor,Electronics,2,15999,5,,Debit Card,Cancelled
+ORD-0018,2026-02-09,C009,Ishaan Verma,P103,Laptop Stand,Accessories,3,1299,10,Jaipur,Net Banking,Delivered
+ORD-0019,2026-02-11,C002,Diya Patel,P110,Water Bottle,Lifestyle,4,599,15,Mumbai,Cash on Delivery,Delivered
+ORD-0020,2026-02-14,C006,Meera Nair,P107,Notebook Set,Stationery,1,299,0,Pune,UPI,Delivered
+ORD-0021,2026-02-16,C009,Ishaan Verma,P105,27-inch Monitor,Electronics,2,15999,5,Jaipur,Credit Card,Shipped
+ORD-0022,2026-02-18,C002,Diya Patel,P102,Mechanical Keyboard,Accessories,3,2499,,Mumbai,Debit Card,Processing
+ORD-0023,2026-02-20,C005,Vivaan Gupta,P109,Office Chair,Furniture,4,8999,15,Hyderabad,Net Banking,Cancelled
+ORD-0024,2026-02-22,C009,Ishaan Verma,P107,Notebook Set,Stationery,1,299,0,Jaipur,Cash on Delivery,Delivered
+ORD-0025,2026-02-25,C002,Diya Patel,P104,USB-C Hub,Electronics,2,1899,5,Mumbai,UPI,Delivered
+ORD-0026,2026-02-27,C005,Vivaan Gupta,P101,Wireless Mouse,Accessories,3,799,10,Hyderabad,credit card,Delivered
+ORD-0027,2026-03-01,C008,Saanvi Rao,P109,Office Chair,Furniture,4,8999,15,Kolkata,Debit Card,Shipped
+ORD-0028,2026-03-03,C002,Diya Patel,P106,Webcam,Electronics,1,3299,0,Mumbai,Net Banking,Processing
+ORD-0012,2026-01-27,C010,Aditi Shah,P109,Office Chair,Furniture,2,8999,0,Ahmedabad,Debit Card,Delivered
+ORD-0029,2026-03-05,C005,Vivaan Gupta,P103,Laptop Stand,Accessories,2,1299,5,Hyderabad,Cash on Delivery,Cancelled
+ORD-0030,2026-03-08,C008,Saanvi Rao,P101,Wireless Mouse,Accessories,3,799,10,Kolkata,UPI,Delivered
+ORD-0031,2026-03-10,C001,Aarav Sharma,P108,Desk Lamp,Home Office,0,1499,15,Bengaluru,Credit Card,Delivered
+ORD-0032,2026-03-12,C005,Vivaan Gupta,P105,27-inch Monitor,Electronics,1,15999,0,Hyderabad,Debit Card,Delivered
+ORD-0033,2026-03-14,C008,Saanvi Rao,P103,Laptop Stand,Accessories,2,1299,5,Kolkata,Net Banking,Shipped
+ORD-0034,2026-03-16,C001,Aarav Sharma,P110,Water Bottle,Lifestyle,3,599,10,Bengaluru,Cash on Delivery,Processing
+ORD-0035,2026-01-03,C004,Ananya Iyer,P107,Notebook Set,Stationery,4,299,15,Chennai,UPI,Cancelled
+ORD-0036,2026-01-05,C008,Saanvi Rao,P105,27-inch Monitor,Electronics,1,15999,0,Kolkata,Credit Card,Delivered
+ORD-0037,2026-01-07,C001,Aarav Sharma,P102,Mechanical Keyboard,Accessories,2,2499,5,Bengaluru,Debit Card,Delivered
+ORD-0038,2026-01-09,C004,Ananya Iyer,P109,Office Chair,Furniture,3,8999,10,Chennai,Net Banking,Delivered
+ORD-0039,2026-01-11,C007,Arjun Reddy,P107,Notebook Set,Stationery,4,299,15,Bengaluru,Cash on Delivery,Shipped
+ORD-0040,2026-01-14,C001,Aarav Sharma,P104,USB-C Hub,Electronics,1,1899,0,Bengaluru,UPI,Processing
