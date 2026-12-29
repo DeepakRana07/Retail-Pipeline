@@ -1,0 +1,1058 @@
+{
+    "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "factoryName": {
+            "type": "string",
+            "metadata": "Data Factory name",
+            "defaultValue": "pracprojectadf1"
+        },
+        "ls_adls_gen2_accountKey": {
+            "type": "secureString",
+            "metadata": "Secure string for 'accountKey' of 'ls_adls_gen2'"
+        },
+        "ls_adls_gen2_properties_typeProperties_url": {
+            "type": "string",
+            "defaultValue": "https://pracproject1storagee.dfs.core.windows.net/"
+        },
+        "ls_http_github_properties_typeProperties_url": {
+            "type": "string",
+            "defaultValue": "https://raw.githubusercontent.com/"
+        }
+    },
+    "variables": {
+        "factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+    },
+    "resources": [
+        {
+            "name": "[concat(parameters('factoryName'), '/sink_ds_adls')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "DelimitedText",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "folderPath": "Bronze/sales",
+                        "fileSystem": "retaildata"
+                    },
+                    "columnDelimiter": ",",
+                    "escapeChar": "\\",
+                    "firstRowAsHeader": true,
+                    "quoteChar": "\""
+                },
+                "schema": []
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/source_ds_http')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_http_github",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "DelimitedText",
+                "typeProperties": {
+                    "location": {
+                        "type": "HttpServerLocation",
+                        "relativeUrl": "/DeepakRana07/Retail-Pipeline/refs/heads/main/retail_sales.csv"
+                    },
+                    "columnDelimiter": ",",
+                    "escapeChar": "\\",
+                    "firstRowAsHeader": true,
+                    "quoteChar": "\""
+                },
+                "schema": []
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_http_github')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/Parquet2')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "Parquet",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "folderPath": "Silver/processed",
+                        "fileSystem": "retaildata"
+                    },
+                    "compressionCodec": "snappy"
+                },
+                "schema": []
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/DelimitedText1')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "DelimitedText",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "folderPath": "Bronze/sales",
+                        "fileSystem": "retaildata"
+                    },
+                    "columnDelimiter": ",",
+                    "escapeChar": "\\",
+                    "firstRowAsHeader": true,
+                    "quoteChar": "\""
+                },
+                "schema": [
+                    {
+                        "name": "order_id",
+                        "type": "String"
+                    },
+                    {
+                        "name": "order_date",
+                        "type": "String"
+                    },
+                    {
+                        "name": "customer_id",
+                        "type": "String"
+                    },
+                    {
+                        "name": "customer_name",
+                        "type": "String"
+                    },
+                    {
+                        "name": "product_id",
+                        "type": "String"
+                    },
+                    {
+                        "name": "product_name",
+                        "type": "String"
+                    },
+                    {
+                        "name": "category",
+                        "type": "String"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "String"
+                    },
+                    {
+                        "name": "unit_price_inr",
+                        "type": "String"
+                    },
+                    {
+                        "name": "discount_pct",
+                        "type": "String"
+                    },
+                    {
+                        "name": "city",
+                        "type": "String"
+                    },
+                    {
+                        "name": "payment_method",
+                        "type": "String"
+                    },
+                    {
+                        "name": "order_status",
+                        "type": "String"
+                    }
+                ]
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/Parquet1')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "Parquet",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "folderPath": "Silver/quarantine",
+                        "fileSystem": "retaildata"
+                    },
+                    "compressionCodec": "snappy"
+                },
+                "schema": []
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/Parquet4')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "Parquet",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "fileName": "monthly_sales_summary.parquet",
+                        "folderPath": "Gold/Monthly_sales",
+                        "fileSystem": "retaildata"
+                    },
+                    "compressionCodec": "snappy"
+                },
+                "schema": []
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/Parquet5')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "Parquet",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "folderPath": "Gold/Total_Sales",
+                        "fileSystem": "retaildata"
+                    },
+                    "compressionCodec": "snappy"
+                },
+                "schema": []
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/dscategorysink')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "Parquet",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "folderPath": "Gold/category_sales",
+                        "fileSystem": "retaildata"
+                    },
+                    "compressionCodec": "snappy"
+                },
+                "schema": []
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/Parquet3')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "Parquet",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "folderPath": "Silver/processed",
+                        "fileSystem": "retaildata"
+                    },
+                    "compressionCodec": "snappy"
+                },
+                "schema": [
+                    {
+                        "name": "order_id",
+                        "type": "UTF8"
+                    },
+                    {
+                        "name": "order_date",
+                        "type": "DATE"
+                    },
+                    {
+                        "name": "customer_id",
+                        "type": "UTF8"
+                    },
+                    {
+                        "name": "customer_name",
+                        "type": "UTF8"
+                    },
+                    {
+                        "name": "product_id",
+                        "type": "UTF8"
+                    },
+                    {
+                        "name": "product_name",
+                        "type": "UTF8"
+                    },
+                    {
+                        "name": "category",
+                        "type": "UTF8"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "INT_16"
+                    },
+                    {
+                        "name": "unit_price_inr",
+                        "type": "INT_16"
+                    },
+                    {
+                        "name": "discount_pct",
+                        "type": "INT_16"
+                    },
+                    {
+                        "name": "city",
+                        "type": "UTF8"
+                    },
+                    {
+                        "name": "payment_method",
+                        "type": "UTF8"
+                    },
+                    {
+                        "name": "order_status",
+                        "type": "UTF8"
+                    },
+                    {
+                        "name": "gross_sales",
+                        "type": "DECIMAL",
+                        "precision": 21,
+                        "scale": 4
+                    },
+                    {
+                        "name": "discount_amount",
+                        "type": "DECIMAL",
+                        "precision": 31,
+                        "scale": 8
+                    },
+                    {
+                        "name": "net_sales",
+                        "type": "DECIMAL",
+                        "precision": 32,
+                        "scale": 8
+                    },
+                    {
+                        "name": "order_id_count",
+                        "type": "INT64"
+                    }
+                ]
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/dscitysink')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "Parquet",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "folderPath": "Gold/city_sales",
+                        "fileSystem": "retaildata"
+                    },
+                    "compressionCodec": "snappy"
+                },
+                "schema": []
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/deletedataset')]",
+            "type": "Microsoft.DataFactory/factories/datasets",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "linkedServiceName": {
+                    "referenceName": "ls_adls_gen2",
+                    "type": "LinkedServiceReference"
+                },
+                "annotations": [],
+                "type": "Binary",
+                "typeProperties": {
+                    "location": {
+                        "type": "AzureBlobFSLocation",
+                        "folderPath": "Bronze/sales",
+                        "fileSystem": "retaildata"
+                    }
+                }
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/linkedServices/ls_adls_gen2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/ls_adls_gen2')]",
+            "type": "Microsoft.DataFactory/factories/linkedServices",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "annotations": [],
+                "type": "AzureBlobFS",
+                "typeProperties": {
+                    "url": "[parameters('ls_adls_gen2_properties_typeProperties_url')]",
+                    "accountKey": {
+                        "type": "SecureString",
+                        "value": "[parameters('ls_adls_gen2_accountKey')]"
+                    }
+                }
+            },
+            "dependsOn": []
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/ls_http_github')]",
+            "type": "Microsoft.DataFactory/factories/linkedServices",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "annotations": [],
+                "type": "HttpServer",
+                "typeProperties": {
+                    "url": "[parameters('ls_http_github_properties_typeProperties_url')]",
+                    "enableServerCertificateValidation": true,
+                    "authenticationType": "Anonymous"
+                }
+            },
+            "dependsOn": []
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/df_broze_to_silver')]",
+            "type": "Microsoft.DataFactory/factories/dataflows",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "type": "MappingDataFlow",
+                "typeProperties": {
+                    "sources": [
+                        {
+                            "dataset": {
+                                "referenceName": "DelimitedText1",
+                                "type": "DatasetReference"
+                            },
+                            "name": "srcbronzesales"
+                        }
+                    ],
+                    "sinks": [
+                        {
+                            "dataset": {
+                                "referenceName": "Parquet1",
+                                "type": "DatasetReference"
+                            },
+                            "name": "Quantinelsink"
+                        },
+                        {
+                            "dataset": {
+                                "referenceName": "Parquet2",
+                                "type": "DatasetReference"
+                            },
+                            "name": "Validsink"
+                        }
+                    ],
+                    "transformations": [
+                        {
+                            "name": "DRVSTANDARDIZESALES"
+                        },
+                        {
+                            "name": "derDiscountsales"
+                        },
+                        {
+                            "name": "dernetsales"
+                        },
+                        {
+                            "name": "Dataquality"
+                        },
+                        {
+                            "name": "window1"
+                        }
+                    ],
+                    "scriptLines": [
+                        "source(output(",
+                        "          order_id as string,",
+                        "          order_date as date,",
+                        "          customer_id as string,",
+                        "          customer_name as string,",
+                        "          product_id as string,",
+                        "          product_name as string,",
+                        "          category as string,",
+                        "          quantity as short,",
+                        "          unit_price_inr as short,",
+                        "          discount_pct as short,",
+                        "          city as string,",
+                        "          payment_method as string,",
+                        "          order_status as string",
+                        "     ),",
+                        "     allowSchemaDrift: true,",
+                        "     validateSchema: false,",
+                        "     ignoreNoFilesFound: false) ~> srcbronzesales",
+                        "srcbronzesales derive(customer_name = iif(isNull(customer_name)|| trim(customer_name)=='','Unknown',trim(customer_name)),",
+                        "          city = iif(isNull(city)||trim(city)=='','Unkown',trim(city)),",
+                        "          category = iif(isNull(category)||trim(category)=='','Unkown',upper(trim(category))),",
+                        "          payment_method = iif(isNull(payment_method)|| trim(payment_method)=='','Unkown',upper(trim(payment_method))),",
+                        "          order_status = iif(isNull(order_status)|| trim(order_status)=='','Unkown',upper(trim(order_status))),",
+                        "          gross_sales = toDecimal(quantity)*toDecimal(unit_price_inr)) ~> DRVSTANDARDIZESALES",
+                        "DRVSTANDARDIZESALES derive(discount_amount = iif(isNull(discount_pct),toDecimal(null()),gross_sales*discount_pct/100)) ~> derDiscountsales",
+                        "derDiscountsales derive(net_sales = iif(isNull(discount_amount), toDecimal(null()),gross_sales- discount_amount)) ~> dernetsales",
+                        "window1 split(!isNull(order_id)",
+                        "&& trim(order_id) != ''",
+                        "&& !isNull(order_date)",
+                        "&& !isNull(customer_id)",
+                        "&& trim(customer_id) != ''",
+                        "&& !isNull(product_id)",
+                        "&& trim(product_id) != ''",
+                        "&& !isNull(quantity)",
+                        "&& quantity > 0",
+                        "&& !isNull(unit_price_inr)",
+                        "&& unit_price_inr >= 0",
+                        "&& !isNull(discount_pct)",
+                        "&& discount_pct >= 0",
+                        "&& discount_pct <= 100",
+                        "&& order_id_count==1,",
+                        "     disjoint: false) ~> Dataquality@(validrecords, invalidrecords)",
+                        "dernetsales window(over(order_id),",
+                        "     order_id_count = count(order_id)) ~> window1",
+                        "Dataquality@invalidrecords sink(allowSchemaDrift: true,",
+                        "     validateSchema: false,",
+                        "     format: 'parquet',",
+                        "     partitionFileNames:['retail_sales_invalid.parquet'],",
+                        "     truncate: true,",
+                        "     umask: 0022,",
+                        "     preCommands: [],",
+                        "     postCommands: [],",
+                        "     skipDuplicateMapInputs: true,",
+                        "     skipDuplicateMapOutputs: true,",
+                        "     partitionBy('hash', 1)) ~> Quantinelsink",
+                        "Dataquality@validrecords sink(allowSchemaDrift: true,",
+                        "     validateSchema: false,",
+                        "     format: 'parquet',",
+                        "     partitionFileNames:['retail_sales_clean.parquet'],",
+                        "     truncate: true,",
+                        "     umask: 0022,",
+                        "     preCommands: [],",
+                        "     postCommands: [],",
+                        "     skipDuplicateMapInputs: true,",
+                        "     skipDuplicateMapOutputs: true,",
+                        "     partitionBy('hash', 1)) ~> Validsink"
+                    ]
+                }
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/datasets/DelimitedText1')]",
+                "[concat(variables('factoryId'), '/datasets/Parquet1')]",
+                "[concat(variables('factoryId'), '/datasets/Parquet2')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/df_silver_to_gold')]",
+            "type": "Microsoft.DataFactory/factories/dataflows",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "type": "MappingDataFlow",
+                "typeProperties": {
+                    "sources": [
+                        {
+                            "dataset": {
+                                "referenceName": "Parquet3",
+                                "type": "DatasetReference"
+                            },
+                            "name": "goldbase"
+                        }
+                    ],
+                    "sinks": [
+                        {
+                            "dataset": {
+                                "referenceName": "Parquet4",
+                                "type": "DatasetReference"
+                            },
+                            "name": "montlysink"
+                        },
+                        {
+                            "dataset": {
+                                "referenceName": "Parquet5",
+                                "type": "DatasetReference"
+                            },
+                            "name": "totalsales"
+                        },
+                        {
+                            "dataset": {
+                                "referenceName": "dscategorysink",
+                                "type": "DatasetReference"
+                            },
+                            "name": "categorysales"
+                        },
+                        {
+                            "dataset": {
+                                "referenceName": "dscitysink",
+                                "type": "DatasetReference"
+                            },
+                            "name": "citywise"
+                        }
+                    ],
+                    "transformations": [
+                        {
+                            "name": "onlydeliveredorders"
+                        },
+                        {
+                            "name": "newsalesmonthColumn"
+                        },
+                        {
+                            "name": "monthlyagg"
+                        },
+                        {
+                            "name": "aggregateprodsales"
+                        },
+                        {
+                            "name": "aggregate1"
+                        },
+                        {
+                            "name": "cityagrregation"
+                        }
+                    ],
+                    "scriptLines": [
+                        "source(output(",
+                        "          order_id as string,",
+                        "          order_date as date,",
+                        "          customer_id as string,",
+                        "          customer_name as string,",
+                        "          product_id as string,",
+                        "          product_name as string,",
+                        "          category as string,",
+                        "          quantity as short,",
+                        "          unit_price_inr as short,",
+                        "          discount_pct as short,",
+                        "          city as string,",
+                        "          payment_method as string,",
+                        "          order_status as string,",
+                        "          gross_sales as decimal(21,4),",
+                        "          discount_amount as decimal(31,8),",
+                        "          net_sales as decimal(32,8),",
+                        "          order_id_count as long",
+                        "     ),",
+                        "     allowSchemaDrift: true,",
+                        "     validateSchema: false,",
+                        "     ignoreNoFilesFound: false,",
+                        "     format: 'parquet') ~> goldbase",
+                        "goldbase filter(upper(trim(order_status))=='DELIVERED') ~> onlydeliveredorders",
+                        "onlydeliveredorders derive(sales_month = toString(",
+                        "order_date,'yyyy-MM')) ~> newsalesmonthColumn",
+                        "newsalesmonthColumn aggregate(groupBy(sales_month),",
+                        "     total_revenue = sum(net_sales),",
+                        "          total_orders = countDistinct(order_id),",
+                        "          avg_order_value = avg(net_sales)) ~> monthlyagg",
+                        "onlydeliveredorders aggregate(groupBy(product_id,",
+                        "          category,",
+                        "          product_name),",
+                        "     total_sales = sum(net_sales),",
+                        "          total_orders = countDistinct(order_id),",
+                        "          total_quantity = sum(quantity),",
+                        "          avg_net_sales = avg(net_sales)) ~> aggregateprodsales",
+                        "onlydeliveredorders aggregate(groupBy(category),",
+                        "     total_revenue = sum(net_sales),",
+                        "          total_orders = countDistinct(order_id),",
+                        "          total_quantity = sum(quantity),",
+                        "          avg_line_net_sales = avg(net_sales)) ~> aggregate1",
+                        "onlydeliveredorders aggregate(groupBy(city),",
+                        "     total_revenue = sum(net_sales),",
+                        "          total_orders = countDistinct(order_id),",
+                        "          total_quantity = sum(quantity),",
+                        "          avg_line_net_sales = avg(net_sales)) ~> cityagrregation",
+                        "monthlyagg sink(allowSchemaDrift: true,",
+                        "     validateSchema: false,",
+                        "     format: 'parquet',",
+                        "     partitionFileNames:['monthly_sales_summary.parquet'],",
+                        "     truncate: true,",
+                        "     umask: 0022,",
+                        "     preCommands: [],",
+                        "     postCommands: [],",
+                        "     skipDuplicateMapInputs: true,",
+                        "     skipDuplicateMapOutputs: true,",
+                        "     partitionBy('hash', 1)) ~> montlysink",
+                        "aggregateprodsales sink(allowSchemaDrift: true,",
+                        "     validateSchema: false,",
+                        "     format: 'parquet',",
+                        "     partitionFileNames:['total_sales_summ.parquet'],",
+                        "     truncate: true,",
+                        "     umask: 0022,",
+                        "     preCommands: [],",
+                        "     postCommands: [],",
+                        "     skipDuplicateMapInputs: true,",
+                        "     skipDuplicateMapOutputs: true,",
+                        "     partitionBy('hash', 1)) ~> totalsales",
+                        "aggregate1 sink(allowSchemaDrift: true,",
+                        "     validateSchema: false,",
+                        "     format: 'parquet',",
+                        "     partitionFileNames:['category_sales_summ.parquet'],",
+                        "     truncate: true,",
+                        "     umask: 0022,",
+                        "     preCommands: [],",
+                        "     postCommands: [],",
+                        "     skipDuplicateMapInputs: true,",
+                        "     skipDuplicateMapOutputs: true,",
+                        "     partitionBy('hash', 1)) ~> categorysales",
+                        "cityagrregation sink(allowSchemaDrift: true,",
+                        "     validateSchema: false,",
+                        "     format: 'parquet',",
+                        "     partitionFileNames:['city_sales_summ.parquet'],",
+                        "     truncate: true,",
+                        "     umask: 0022,",
+                        "     preCommands: [],",
+                        "     postCommands: [],",
+                        "     skipDuplicateMapInputs: true,",
+                        "     skipDuplicateMapOutputs: true,",
+                        "     partitionBy('hash', 1)) ~> citywise"
+                    ]
+                }
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/datasets/Parquet3')]",
+                "[concat(variables('factoryId'), '/datasets/Parquet4')]",
+                "[concat(variables('factoryId'), '/datasets/Parquet5')]",
+                "[concat(variables('factoryId'), '/datasets/dscategorysink')]",
+                "[concat(variables('factoryId'), '/datasets/dscitysink')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/Datamigration')]",
+            "type": "Microsoft.DataFactory/factories/pipelines",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "activities": [
+                    {
+                        "name": "RetailData",
+                        "type": "Copy",
+                        "dependsOn": [
+                            {
+                                "activity": "Delete1",
+                                "dependencyConditions": [
+                                    "Succeeded"
+                                ]
+                            }
+                        ],
+                        "policy": {
+                            "timeout": "0.12:00:00",
+                            "retry": 0,
+                            "retryIntervalInSeconds": 30,
+                            "secureOutput": false,
+                            "secureInput": false
+                        },
+                        "userProperties": [],
+                        "typeProperties": {
+                            "source": {
+                                "type": "DelimitedTextSource",
+                                "storeSettings": {
+                                    "type": "HttpReadSettings",
+                                    "requestMethod": "GET"
+                                },
+                                "formatSettings": {
+                                    "type": "DelimitedTextReadSettings"
+                                }
+                            },
+                            "sink": {
+                                "type": "DelimitedTextSink",
+                                "storeSettings": {
+                                    "type": "AzureBlobFSWriteSettings",
+                                    "copyBehavior": "FlattenHierarchy"
+                                },
+                                "formatSettings": {
+                                    "type": "DelimitedTextWriteSettings",
+                                    "quoteAllText": true,
+                                    "fileExtension": ".txt"
+                                }
+                            },
+                            "enableStaging": false,
+                            "translator": {
+                                "type": "TabularTranslator",
+                                "typeConversion": true,
+                                "typeConversionSettings": {
+                                    "allowDataTruncation": true,
+                                    "treatBooleanAsNumber": false
+                                }
+                            }
+                        },
+                        "inputs": [
+                            {
+                                "referenceName": "source_ds_http",
+                                "type": "DatasetReference",
+                                "parameters": {}
+                            }
+                        ],
+                        "outputs": [
+                            {
+                                "referenceName": "sink_ds_adls",
+                                "type": "DatasetReference",
+                                "parameters": {}
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Delete1",
+                        "type": "Delete",
+                        "dependsOn": [],
+                        "policy": {
+                            "timeout": "0.12:00:00",
+                            "retry": 0,
+                            "retryIntervalInSeconds": 30,
+                            "secureOutput": false,
+                            "secureInput": false
+                        },
+                        "userProperties": [],
+                        "typeProperties": {
+                            "dataset": {
+                                "referenceName": "deletedataset",
+                                "type": "DatasetReference",
+                                "parameters": {}
+                            },
+                            "enableLogging": false,
+                            "storeSettings": {
+                                "type": "AzureBlobFSReadSettings",
+                                "recursive": false,
+                                "enablePartitionDiscovery": false
+                            }
+                        }
+                    }
+                ],
+                "policy": {
+                    "elapsedTimeMetric": {}
+                },
+                "annotations": [],
+                "lastPublishTime": "2026-12-26T11:04:16Z"
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/datasets/source_ds_http')]",
+                "[concat(variables('factoryId'), '/datasets/sink_ds_adls')]",
+                "[concat(variables('factoryId'), '/datasets/deletedataset')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/PL_Bronze_to_Silver')]",
+            "type": "Microsoft.DataFactory/factories/pipelines",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "activities": [
+                    {
+                        "name": "Silverlayeractivation",
+                        "type": "ExecuteDataFlow",
+                        "dependsOn": [],
+                        "policy": {
+                            "timeout": "0.12:00:00",
+                            "retry": 0,
+                            "retryIntervalInSeconds": 30,
+                            "secureOutput": false,
+                            "secureInput": false
+                        },
+                        "userProperties": [],
+                        "typeProperties": {
+                            "dataflow": {
+                                "referenceName": "df_broze_to_silver",
+                                "type": "DataFlowReference",
+                                "parameters": {},
+                                "datasetParameters": {
+                                    "srcbronzesales": {},
+                                    "Quantinelsink": {},
+                                    "Validsink": {}
+                                }
+                            },
+                            "staging": {},
+                            "compute": {
+                                "coreCount": 8,
+                                "computeType": "General"
+                            },
+                            "traceLevel": "Fine"
+                        }
+                    }
+                ],
+                "policy": {
+                    "elapsedTimeMetric": {}
+                },
+                "annotations": [],
+                "lastPublishTime": "2026-12-22T05:06:04Z"
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/dataflows/df_broze_to_silver')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/PL_Silver_Gold')]",
+            "type": "Microsoft.DataFactory/factories/pipelines",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "activities": [
+                    {
+                        "name": "GoldlayerServing",
+                        "type": "ExecuteDataFlow",
+                        "dependsOn": [],
+                        "policy": {
+                            "timeout": "0.12:00:00",
+                            "retry": 0,
+                            "retryIntervalInSeconds": 30,
+                            "secureOutput": false,
+                            "secureInput": false
+                        },
+                        "userProperties": [],
+                        "typeProperties": {
+                            "dataflow": {
+                                "referenceName": "df_silver_to_gold",
+                                "type": "DataFlowReference",
+                                "parameters": {},
+                                "datasetParameters": {
+                                    "goldbase": {},
+                                    "montlysink": {},
+                                    "totalsales": {},
+                                    "categorysales": {},
+                                    "citywise": {}
+                                }
+                            },
+                            "staging": {},
+                            "compute": {
+                                "coreCount": 8,
+                                "computeType": "General"
+                            },
+                            "traceLevel": "Fine"
+                        }
+                    }
+                ],
+                "policy": {
+                    "elapsedTimeMetric": {}
+                },
+                "annotations": [],
+                "lastPublishTime": "2026-12-22T10:20:28Z"
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/dataflows/df_silver_to_gold')]"
+            ]
+        },
+        {
+            "name": "[concat(parameters('factoryName'), '/Parentpipeline')]",
+            "type": "Microsoft.DataFactory/factories/pipelines",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "activities": [
+                    {
+                        "name": "exedatamigration",
+                        "type": "ExecutePipeline",
+                        "dependsOn": [],
+                        "policy": {
+                            "secureInput": false
+                        },
+                        "userProperties": [],
+                        "typeProperties": {
+                            "pipeline": {
+                                "referenceName": "Datamigration",
+                                "type": "PipelineReference"
+                            },
+                            "waitOnCompletion": true,
+                            "parameters": {}
+                        }
+                    },
+                    {
+                        "name": "ExecuteBronzetosilver",
+                        "type": "ExecutePipeline",
+                        "dependsOn": [
+                            {
+                                "activity": "exedatamigration",
+                                "dependencyConditions": [
+                                    "Succeeded"
+                                ]
+                            }
+                        ],
+                        "policy": {
+                            "secureInput": false
+                        },
+                        "userProperties": [],
+                        "typeProperties": {
+                            "pipeline": {
+                                "referenceName": "PL_Bronze_to_Silver",
+                                "type": "PipelineReference"
+                            },
+                            "waitOnCompletion": true,
+                            "parameters": {}
+                        }
+                    },
+                    {
+                        "name": "exesilvertogold",
+                        "type": "ExecutePipeline",
+                        "dependsOn": [
+                            {
+                                "activity": "ExecuteBronzetosilver",
+                                "dependencyConditions": [
+                                    "Succeeded"
+                                ]
+                            }
+                        ],
+                        "policy": {
+                            "secureInput": false
+                        },
+                        "userProperties": [],
+                        "typeProperties": {
+                            "pipeline": {
+                                "referenceName": "PL_Silver_Gold",
+                                "type": "PipelineReference"
+                            },
+                            "waitOnCompletion": true,
+                            "parameters": {}
+                        }
+                    }
+                ],
+                "policy": {
+                    "elapsedTimeMetric": {}
+                },
+                "annotations": [],
+                "lastPublishTime": "2026-12-26T10:35:48Z"
+            },
+            "dependsOn": [
+                "[concat(variables('factoryId'), '/pipelines/Datamigration')]",
+                "[concat(variables('factoryId'), '/pipelines/PL_Bronze_to_Silver')]",
+                "[concat(variables('factoryId'), '/pipelines/PL_Silver_Gold')]"
+            ]
+        }
+    ]
+}
