@@ -116,28 +116,47 @@ A separate Power BI dashboard named **Retail Sales Executive Dashboard** was cre
 
 > **Refresh note:** ADF pipeline execution and Power BI semantic model refresh are separate operations. The model was refreshed successfully as a separate step; an automatic ADF-to-Power-BI refresh trigger has not been documented as implemented.
 
+## Project screenshots
+
+The following screenshots are included in the `docs/` folder.
+
+### ADF master pipeline
+
+![ADF master pipeline orchestration](docs/master-pipeline.jpg)
+
+### Silver layer data flow
+
+![Silver layer data flow](docs/silver-layer-data-flow.jpg)
+
+### Gold layer data flow
+
+![Gold layer data flow](docs/gold-layer-data-flow.jpg)
+
+### Successful pipeline execution
+
+![ADF pipeline run status](docs/pipeline-run-status.jpg)
+
+### Power BI sales dashboard
+
+![Power BI Retail Sales Executive Dashboard](docs/powerbi-dashboard.jpg)
+
 ## Repository structure
-
-```text
-Retail-Pipeline/
-├── README.md
-└── retail_sales.csv
-```
-
-Screenshots, exported ADF JSON, and other supporting assets can be added in separate folders as they are collected, for example:
 
 ```text
 Retail-Pipeline/
 ├── README.md
 ├── retail_sales.csv
 └── docs/
-    ├── architecture.png
-    ├── adf-master-pipeline.png
-    ├── adf-monitor-success.png
-    └── powerbi-dashboard.png
+    ├── gold-layer-data-flow.jpg
+    ├── master-pipeline.jpg
+    ├── pipeline-run-status.jpg
+    ├── powerbi-dashboard.jpg
+    └── silver-layer-data-flow.jpg
 ```
 
-Only add files that you have actually exported or captured. Do not add secrets, credentials, SAS tokens, connection strings containing keys, or private tenant details.
+The images above are project evidence captured from the ADF and Power BI implementation. ADF pipeline definitions and Power BI model/report files have not been exported into this repository.
+
+Do not add secrets, credentials, SAS tokens, connection strings containing keys, or private tenant details.
 
 ## Re-running the project safely
 
